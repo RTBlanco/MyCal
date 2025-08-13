@@ -82,9 +82,6 @@ const App = () => {
     setBannerTime(true)
   }
 
-  
-
-  // make banner disappear after 5 seconds 
   return (
     <div id="calendarArea">
       <h1>MyCalendar</h1>
