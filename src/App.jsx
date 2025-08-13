@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
@@ -53,6 +53,16 @@ const events = [
 
 const App = () => {
   const [calState, setCalState] = useState({})
+  const [bannerTime, setBannerTime] = useState(true)
+
+  useEffect(() => {
+    console.log("render in useEffect?")
+    let timer = setTimeout(() => {
+      setBannerTime(false)
+    }, 5000);
+
+    return () => clearTimeout(timer)
+  }, [bannerTime]);
 
   function renderEventContent(eventInfo) {
     return (
@@ -68,14 +78,17 @@ const App = () => {
   }
 
   const handleEventClick = (e) => {
-    console.log(e.event.extendedProps)
     setCalState(e.event.extendedProps)
+    setBannerTime(true)
   }
 
+  
+
+  // make banner disappear after 5 seconds 
   return (
     <div id="calendarArea">
       <h1>MyCalendar</h1>
-      Calendar DATA: {Object.keys(calState).length > 0 && <Banner event={calState} />}
+      {(Object.keys(calState).length > 0 && bannerTime ) && <Banner event={calState} />}
       <FullCalendar
         themeSystem='bootstrap5'
         plugins={[dayGridPlugin, interactionPlugin, bootstrap5Plugin]}
